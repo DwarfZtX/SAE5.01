@@ -18,7 +18,7 @@ class AuthController extends Controller
         ]);
 
         $role = "user";
-        if(count(User::all()) == 0){
+        if (count(User::all()) == 0) {
             $role = "moderateur";
         }
 
@@ -55,11 +55,13 @@ class AuthController extends Controller
     }
 
 
-    public function getme(Request $request){
+    public function getme(Request $request)
+    {
         return $request->user();
     }
 
-    public function changePassword(Request $request) {   
+    public function changePassword(Request $request)
+    {
         // charger la donnée mpd demandé
 
         $donnees = $request->validate([
@@ -70,18 +72,19 @@ class AuthController extends Controller
         if (! Hash::check($donnees["mot_de_passe_actuel"], $request->user()->password)) {
             return response()->json(["message" => "Le mot de passe ne correspond pas"], 422);
         }
-        $request->user()->update(["password"=>Hash::make($donnees["nouveau_mot_de_passe"])]);
+        $request->user()->update(["password" => Hash::make($donnees["nouveau_mot_de_passe"])]);
         $request->user()->password = Hash::make($donnees["nouveau_mot_de_passe"]);
         return response()->json(["message" => "Le mot de passe a été changé"], 200);
-
     }
 
-    public function getToken(Request $request) {
+    public function getToken(Request $request)
+    {
         // renvoie tout , n'est sensé renvoyé que l'id et le name
         return $request->user()->tokens;
     }
 
-    public function deleteToken(Request $request, $id) {
+    public function deleteToken(Request $request, $id)
+    {
         $request->user()->tokens()->where("id", $id)->first()->delete();
 
         return response()->json(["message" => "Token détruit"], 200);
